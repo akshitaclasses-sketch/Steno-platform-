@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steno Platform - Learn Stenography Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .animate-bounce { animation: bounce 2s infinite; }
+        .qr-code { width: 200px; height: 200px; background: linear-gradient(45deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; border-radius: 12px; color: white; font-size: 60px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script>
+        class StenoPlatform {
+            constructor() {
+                this.currentPage = 'home';
+                this.selectedCourse = null;
+                this.results = null;
+                this.timerInterval = null;
+                this.courses = [
+                    {
+                        id: 1,
+                        name: 'Beginner Stenography',
+                        description: 'Learn the basics of stenography with our comprehensive course',
+                        price: 2999,
+                        batches: ['Morning (9 AM)', 'Evening (6 PM)', 'Night (8 PM)'],
+                        duration: '3 Months',
+                        students: 245,
+                        rating: 4.8
+                    },
+                    {
+                        id: 2,
+                        name: 'Intermediate Stenography',
+                        description: 'Master advanced techniques and improve your speed',
+                        price: 4999,
+                        batches: ['Morning (9 AM)', 'Afternoon (3 PM)', 'Evening (6 PM)'],
+                        duration: '4 Months',
+                        students: 189,
+                        rating: 4.9
+                    },
+                    {
+                        id: 3,
+                        name: 'Professional Stenography',
+                        description: 'Become a certified stenographer with our premium course',
+                        price: 7999,
+                        batches: ['Morning (9 AM)', 'Evening (6 PM)', 'Weekend (10 AM)'],
+                        duration: '6 Months',
+                        students: 156,
+                        rating: 5.0
+                    }
+                ];
+                this.init();
+            }
+
+            init() {
+                this.render();
+            }
+
+            render() {
+                const root = document.getElementById('root');
+                root.innerHTML = this.getPageHTML();
+                this.attachEventListeners();
+                setTimeout(() => this.attachEventListeners(), 100);
+            }
+
+            attachEventListeners() {
+                document.querySelectorAll('[data-nav]').forEach(el => {
+                    el.addEventListener('click', (e) => {
+                        this.currentPage = e.target.dataset.nav;
+                        this.render();
+                    });
+                });
+            }
+
+            getPageHTML() {
+                switch(this.currentPage) {
+                    case 'home': return this.renderHome();
+                    case 'courses': return this.renderCourses();
+                    case 'dictation': return this.renderDictation();
+                    case 'payment': return this.renderPayment();
+                    case 'dashboard': return this.renderDashboard();
+                    case 'results': return this.renderResults();
+                    default: return this.renderHome();
+                }
+            }
+
+            renderHome() {
+                return `
+                    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <div class="text-2xl font-bold flex items-center gap-2">
+                                <i class="fas fa-microphone"></i> Steno Platform
+                            </div>
+                            <div class="flex gap-6 items-center">
+                                <button data-nav="home" class="hover:opacity-80 transition cursor-pointer">Home</button>
+                                <button data-nav="courses" class="hover:opacity-80 transition cursor-pointer">Courses</button>
+                                <button data-nav="dashboard" class="hover:opacity-80 transition cursor-pointer">Dashboard</button>
+                                <button class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition cursor-pointer">Login</button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div class="min-h-screen">
+                        <div class="gradient-bg text-white py-20">
+                            <div class="max-w-7xl mx-auto px-4">
+                                <div class="grid md:grid-cols-2 gap-10 items-center">
+                                    <div>
+                                        <h1 class="text-5xl font-bold mb-6">Master Stenography Online</h1>
+                                        <p class="text-xl mb-8 opacity-90">Learn professional stenography skills with our expert instructors. Practice with live dictations and track your progress in real-time.</p>
+                                        <div class="flex gap-4">
+                                            <button data-nav="courses" class="bg-white text-purple-600 px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition text-lg cursor-pointer">
+                                                <i class="fas fa-play-circle mr-2"></i> Explore Courses
+                                            </button>
+                                            <button data-nav="dictation" class="border-2 border-white px-8 py-3 rounded-lg font-bold hover:bg-white hover:text-purple-600 transition text-lg cursor-pointer">
+                                                <i class="fas fa-headphones mr-2"></i> Try Demo
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="animate-bounce">
+                                            <i class="fas fa-pen-fancy text-8xl opacity-50"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white py-16">
+                            <div class="max-w-7xl mx-auto px-4">
+                                <div class="grid md:grid-cols-4 gap-8 text-center">
+                                    <div class="p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg card-hover">
+                                        <div class="text-4xl font-bold gradient-text mb-2">5000+</div>
+                                        <p class="text-gray-600 font-semibold">Active Students</p>
+                                    </div>
+                                    <div class="p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg card-hover">
+                                        <div class="text-4xl font-bold gradient-text mb-2">15+</div>
+                                        <p class="text-gray-600 font-semibold">Expert Courses</p>
+                                    </div>
+                                    <div class="p-6 bg-gradient-to-br from-pink-50 to-pink-100 rounded-lg card-hover">
+                                        <div class="text-4xl font-bold gradient-text mb-2">98%</div>
+                                        <p class="text-gray-600 font-semibold">Success Rate</p>
+                                    </div>
+                                    <div class="p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-lg card-hover">
+                                        <div class="text-4xl font-bold gradient-text mb-2">24/7</div>
+                                        <p class="text-gray-600 font-semibold">Support Available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="py-16 bg-gray-50">
+                            <div class="max-w-7xl mx-auto px-4">
+                                <h2 class="text-4xl font-bold text-center mb-12">Why Choose Steno Platform?</h2>
+                                <div class="grid md:grid-cols-3 gap-8">
+                                    <div class="card-hover bg-white p-8 rounded-lg shadow">
+                                        <div class="text-5xl mb-4"><i class="fas fa-microphone text-purple-600"></i></div>
+                                        <h3 class="text-2xl font-bold mb-3">Live Dictations</h3>
+                                        <p class="text-gray-600">Practice with real-time audio dictations from experienced instructors</p>
+                                    </div>
+                                    <div class="card-hover bg-white p-8 rounded-lg shadow">
+                                        <div class="text-5xl mb-4"><i class="fas fa-chart-line text-blue-600"></i></div>
+                                        <h3 class="text-2xl font-bold mb-3">Track Progress</h3>
+                                        <p class="text-gray-600">Detailed performance metrics showing accuracy, speed, and improvement</p>
+                                    </div>
+                                    <div class="card-hover bg-white p-8 rounded-lg shadow">
+                                        <div class="text-5xl mb-4"><i class="fas fa-certificate text-green-600"></i></div>
+                                        <h3 class="text-2xl font-bold mb-3">Get Certified</h3>
+                                        <p class="text-gray-600">Earn recognized certificates upon successful course completion</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderCourses() {
+                return `
+                    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <div class="text-2xl font-bold"><i class="fas fa-microphone"></i> Steno Platform</div>
+                            <div class="flex gap-6">
+                                <button data-nav="home" class="hover:opacity-80 cursor-pointer">Home</button>
+                                <button data-nav="courses" class="hover:opacity-80 cursor-pointer">Courses</button>
+                                <button data-nav="dashboard" class="hover:opacity-80 cursor-pointer">Dashboard</button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div class="max-w-7xl mx-auto px-4 py-12">
+                        <h1 class="text-4xl font-bold mb-12">Our Courses</h1>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            ${this.courses.map(course => `
+                                <div class="card-hover bg-white rounded-lg shadow-lg overflow-hidden">
+                                    <div class="gradient-bg text-white p-6">
+                                        <h2 class="text-2xl font-bold">${course.name}</h2>
+                                    </div>
+                                    <div class="p-6">
+                                        <p class="text-gray-600 mb-4">${course.description}</p>
+                                        <div class="space-y-3 mb-6">
+                                            <div class="flex items-center gap-2"><i class="fas fa-clock"></i> ${course.duration}</div>
+                                            <div class="flex items-center gap-2"><i class="fas fa-users"></i> ${course.students} Students</div>
+                                            <div class="flex items-center gap-2"><i class="fas fa-star text-yellow-500"></i> ${course.rating} Rating</div>
+                                        </div>
+                                        <div class="mb-6">
+                                            <p class="font-semibold mb-2">Available Batches:</p>
+                                            <ul class="text-sm text-gray-600">
+                                                ${course.batches.map(batch => `<li>✓ ${batch}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-3xl font-bold gradient-text">₹${course.price}</span>
+                                            <button onclick="app.selectCourse(${course.id})" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-purple-700 transition cursor-pointer">
+                                                Select
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderPayment() {
+                const course = this.courses.find(c => c.id === this.selectedCourse);
+                const total = course.price + Math.round(course.price * 0.18);
+                return `
+                    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <div class="text-2xl font-bold"><i class="fas fa-microphone"></i> Steno Platform</div>
+                            <button data-nav="courses" class="hover:opacity-80 cursor-pointer">Back to Courses</button>
+                        </div>
+                    </nav>
+
+                    <div class="max-w-4xl mx-auto px-4 py-12">
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="md:col-span-2 space-y-8">
+                                <div class="bg-white rounded-lg shadow-lg p-8">
+                                    <h2 class="text-3xl font-bold mb-6">Complete Your Enrollment</h2>
+                                    
+                                    <div class="mb-8 p-4 bg-purple-50 rounded-lg">
+                                        <h3 class="font-bold text-lg mb-2">${course.name}</h3>
+                                        <p class="text-gray-600 mb-4">Select your preferred batch:</p>
+                                        <select class="w-full p-3 border rounded-lg mb-4">
+                                            ${course.batches.map(batch => `<option>${batch}</option>`).join('')}
+                                        </select>
+                                    </div>
+
+                                    <h3 class="text-xl font-bold mb-4">Payment Method</h3>
+                                    <div class="space-y-4 mb-8">
+                                        <label class="flex items-center p-4 border-2 border-purple-600 rounded-lg cursor-pointer bg-purple-50">
+                                            <input type="radio" name="payment" checked>
+                                            <div class="ml-4">
+                                                <div class="font-bold"><i class="fas fa-qrcode"></i> QR Code Payment</div>
+                                                <p class="text-sm text-gray-600">Scan using any UPI app</p>
+                                            </div>
+                                        </label>
+                                        <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer">
+                                            <input type="radio" name="payment">
+                                            <div class="ml-4">
+                                                <div class="font-bold"><i class="fas fa-credit-card"></i> Credit/Debit Card</div>
+                                                <p class="text-sm text-gray-600">Secure payment with Razorpay</p>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="bg-gray-100 p-8 rounded-lg text-center mb-8">
+                                        <div class="qr-code mx-auto">
+                                            <i class="fas fa-qrcode"></i>
+                                        </div>
+                                        <p class="mt-4 text-sm text-gray-600">Scan with any UPI app to pay</p>
+                                    </div>
+
+                                    <button onclick="app.processPayment()" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700 transition cursor-pointer flex items-center justify-center gap-2">
+                                        <i class="fas fa-check-circle"></i> Payment Successful
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-lg p-8 h-fit sticky top-24">
+                                <h3 class="text-xl font-bold mb-6">Order Summary</h3>
+                                <div class="space-y-4 mb-6 pb-6 border-b">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Course Fee</span>
+                                        <span class="font-semibold">₹${course.price}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">Platform Fee</span>
+                                        <span class="font-semibold">₹0 <span class="text-xs text-green-600">(Free)</span></span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-600">GST (18%)</span>
+                                        <span class="font-semibold">₹${Math.round(course.price * 0.18)}</span>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between text-xl font-bold mb-6">
+                                    <span>Total:</span>
+                                    <span class="gradient-text">₹${total}</span>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <p class="text-sm text-green-700">✓ Secure payment with SSL encryption</p>
+                                    <p class="text-sm text-green-700">✓ Money-back guarantee if unsatisfied</p>
+                                    <p class="text-sm text-green-700">✓ Instant access after payment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderDictation() {
+                return `
+                    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <div class="text-2xl font-bold"><i class="fas fa-microphone"></i> Steno Platform</div>
+                            <div class="flex gap-6">
+                                <button data-nav="home" class="hover:opacity-80 cursor-pointer">Home</button>
+                                <button data-nav="courses" class="hover:opacity-80 cursor-pointer">Courses</button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div class="max-w-4xl mx-auto px-4 py-12">
+                        <div id="dictation-container" class="bg-white rounded-lg shadow-lg p-8">
+                            <h1 class="text-3xl font-bold mb-2">Live Dictation Exercise</h1>
+                            <p class="text-gray-600 mb-8">Listen to the dictation and type what you hear. You have 5 minutes.</p>
+
+                            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                                <div class="bg-blue-50 p-6 rounded-lg text-center">
+                                    <div id="timer" class="text-4xl font-bold gradient-text">5:00</div>
+                                    <p class="text-gray-600 mt-2">Time Remaining</p>
+                                </div>
+                                <div class="bg-purple-50 p-6 rounded-lg text-center">
+                                    <div id="word-count" class="text-4xl font-bold gradient-text">0</div>
+                                    <p class="text-gray-600 mt-2">Words Typed</p>
+                                </div>
+                                <div class="bg-pink-50 p-6 rounded-lg text-center">
+                                    <div id="status" class="text-4xl font-bold gradient-text">Ready</div>
+                                    <p class="text-gray-600 mt-2">Status</p>
+                                </div>
+                            </div>
+
+                            <div id="controls" class="flex gap-4 mb-8 justify-center">
+                                <button onclick="app.startDictation()" id="start-btn" class="bg-green-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-700 transition flex items-center gap-2 cursor-pointer">
+                                    <i class="fas fa-play"></i> Start Dictation
+                                </button>
+                                <button onclick="app.pauseDictation()" id="pause-btn" class="bg-yellow-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-yellow-700 transition flex items-center gap-2 cursor-pointer hidden">
+                                    <i class="fas fa-pause"></i> Pause
+                                </button>
+                                <button onclick="app.resetDictation()" class="bg-gray-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-gray-700 transition flex items-center gap-2 cursor-pointer">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-lg font-bold mb-2">Your Transcription:</label>
+                                <textarea id="transcription" placeholder="Start typing your transcription here..." class="w-full h-48 p-4 border-2 rounded-lg focus:border-purple-600 focus:outline-none text-base" disabled></textarea>
+                            </div>
+
+                            <button onclick="app.submitDictation()" id="submit-btn" class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold text-lg hover:bg-purple-700 transition flex items-center justify-center gap-2 cursor-pointer" disabled>
+                                <i class="fas fa-check"></i> Submit Transcription
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderResults() {
+                return `
+                    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <div class="text-2xl font-bold"><i class="fas fa-microphone"></i> Steno Platform</div>
+                            <button data-nav="dashboard" class="hover:opacity-80 cursor-pointer">Dashboard</button>
+                        </div>
+                    </nav>
+
+                    <div class="max-w-4xl mx-auto px-4 py-12">
+                        <div class="bg-white rounded-lg shadow-lg p-8">
+                            <h1 class="text-3xl font-bold mb-8 text-center">Your Results</h1>
+
+                            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-lg text-center">
+                                    <div class="text-5xl font-bold gradient-text mb-2">${this.results.totalWords}</div>
+                                    <p class="text-gray-600 font-semibold">Total Words</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-lg text-center">
+                                    <div class="text-5xl font-bold text-green-600 mb-2">${this.results.correctWords}</div>
+                                    <p class="text-gray-600 font-semibold">Correct Words</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-lg text-center">
+                                    <div class="text-5xl font-bold text-red-600 mb-2">${this.results.wrongWords}</div>
+                                    <p class="text-gray-600 font-semibold">Wrong Words</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-lg text-center">
+                                    <div class="text-5xl font-bold gradient-text mb-2">${this.results.accuracy}%</div>
+                                    <p class="text-gray-600 font-semibold">Accuracy</p>
+                                </div>
+                            </div>
+
+                            <div class="mb-8 p-6 bg-gray-50 rounded-lg">
+                                <h2 class="font-bold text-lg mb-4">Performance Analysis</h2>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span>Accuracy Progress</span>
+                                            <span>${this.results.accuracy}%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-300 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: ${this.results.accuracy}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 border-l-4 border-blue-600 p-6 rounded mb-8">
+                                <h3 class="font-bold text-blue-900 mb-2">💡 Feedback</h3>
+                                <p class="text-blue-800">${this.results.feedback}</p>
+                            </div>
+
+                            <div class="flex gap-4 justify-center">
+                                <button onclick="app.currentPage = 'dictation'; app.render()" class="bg-purple-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-purple-700 transition cursor-pointer">
+                                    <i class="fas fa-redo mr-2"></i> Try Again
+                                </button>
+                                <button data-nav="dashboard" class="bg-gray-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-gray-700 transition cursor-pointer">
+                                    <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderDashboard() {
+                return `
+                    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+                        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <div class="text-2xl font-bold"><i class="fas fa-microphone"></i> Steno Platform</div>
+                            <div class="flex gap-6">
+                                <button data-nav="home" class="hover:opacity-80 cursor-pointer">Home</button>
+                                <button data-nav="courses" class="hover:opacity-80 cursor-pointer">Courses</button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <div class="max-w-7xl mx-auto px-4 py-12">
+                        <div class="mb-8">
+                            <h1 class="text-4xl font-bold mb-2">Student Dashboard</h1>
+                            <p class="text-gray-600">Track your progress and continue learning</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white rounded-lg shadow p-6 text-center card-hover">
+                                <div class="text-3xl gradient-text font-bold mb-2">3</div>
+                                <p class="text-gray-600">Active Courses</p>
+                            </div>
+                            <div class="bg-white rounded-lg shadow p-6 text-center card-hover">
+                                <div class="text-3xl text-green-600 font-bold mb-2">23</div>
+                                <p class="text-gray-600">Dictations Completed</p>
+                            </div>
+                            <div class="bg-white rounded-lg shadow p-6 text-center card-hover">
+                                <div class="text-3xl text-blue-600 font-bold mb-2">89.5%</div>
+                                <p class="text-gray-600">Average Accuracy</p>
+                            </div>
+                            <div class="bg-white rounded-lg shadow p-6 text-center card-hover">
+                                <div class="text-3xl text-purple-600 font-bold mb-2">145 WPM</div>
+                                <p class="text-gray-600">Typing Speed</p>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8 mb-8">
+                            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                                <h2 class="text-2xl font-bold mb-6">My Courses</h2>
+                                <div class="space-y-4">
+                                    ${this.courses.map((course, idx) => `
+                                        <div class="border rounded-lg p-4 hover:shadow-lg transition">
+                                            <div class="flex justify-between items-start mb-3">
+                                                <div>
+                                                    <h3 class="font-bold text-lg">${course.name}</h3>
+                                                    <p class="text-sm text-gray-600">Batch: ${course.batches[0]}</p>
+                                                </div>
+                                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">Active</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                                <div class="bg-gradient-to-r from-purple-600 to-pink-600 h-2 rounded-full" style="width: ${45 + idx * 15}%"></div>
+                                            </div>
+                                            <p class="text-sm text-gray-600">${45 + idx * 15}% Complete</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-lg shadow-lg p-6">
+                                <h2 class="text-2xl font-bold mb-6">Recent Activity</h2>
+                                <div class="space-y-4">
+                                    <div class="text-sm">
+                                        <p class="font-semibold">✓ Completed Dictation</p>
+                                        <p class="text-gray-600">Today at 10:30 AM</p>
+                                        <p class="text-green-600 font-semibold">92% Accuracy</p>
+                                    </div>
+                                    <div class="border-t pt-4 text-sm">
+                                        <p class="font-semibold">✓ Completed Dictation</p>
+                                        <p class="text-gray-600">Yesterday at 3:45 PM</p>
+                                        <p class="text-green-600 font-semibold">87% Accuracy</p>
+                                    </div>
+                                    <div class="border-t pt-4 text-sm">
+                                        <p class="font-semibold">✓ Course Started</p>
+                                        <p class="text-gray-600">2 days ago</p>
+                                        <p class="text-purple-600 font-semibold">Intermediate Level</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6">
+                            <h2 class="text-2xl font-bold mb-6">Practice Now</h2>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <button data-nav="dictation" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-bold hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fas fa-microphone"></i> Start New Dictation
+                                </button>
+                                <button data-nav="courses" class="bg-gradient-to-r from-blue-600 to-green-600 text-white py-4 rounded-lg font-bold hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i class="fas fa-book"></i> View All Courses
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            selectCourse(courseId) {
+                this.selectedCourse = courseId;
+                this.currentPage = 'payment';
+                this.render();
+            }
+
+            processPayment() {
+                alert('✓ Payment Successful!\n\nWhatsApp message sent to your number.\nYou now have access to the selected course.');
+                this.currentPage = 'dashboard';
+                this.render();
+            }
+
+            startDictation() {
+                document.getElementById('start-btn').classList.add('hidden');
+                document.getElementById('pause-btn').classList.remove('hidden');
+                document.getElementById('submit-btn').disabled = false;
+                document.getElementById('transcription').disabled = false;
+                document.getElementById('status').textContent = 'Recording...';
+                
+                const textarea = document.getElementById('transcription');
+                textarea.addEventListener('input', (e) => {
+                    const words = e.target.value.trim().split(/\s+/).filter(w => w).length;
+                    document.getElementById('word-count').textContent = words;
+                });
+                
+                this.startTimer();
+            }
+
+            pauseDictation() {
+                document.getElementById('pause-btn').classList.add('hidden');
+                document.getElementById('start-btn').classList.remove('hidden');
+                document.getElementById('status').textContent = 'Paused';
+                if (this.timerInterval) clearInterval(this.timerInterval);
+            }
+
+            resetDictation() {
+                document.getElementById('transcription').value = '';
+                document.getElementById('transcription').disabled = true;
+                document.getElementById('timer').textContent = '5:00';
+                document.getElementById('word-count').textContent = '0';
+                document.getElementById('status').textContent = 'Ready';
+                document.getElementById('submit-btn').disabled = true;
+                document.getElementById('start-btn').classList.remove('hidden');
+                document.getElementById('pause-btn').classList.add('hidden');
+                if (this.timerInterval) clearInterval(this.timerInterval);
+            }
+
+            startTimer() {
+                let time = 300;
+                this.timerInterval = setInterval(() => {
+                    time--;
+                    const minutes = Math.floor(time / 60);
+                    const seconds = time % 60;
+                    document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    if (time === 0) {
+                        clearInterval(this.timerInterval);
+                        this.submitDictation();
+                    }
+                }, 1000);
+            }
+
+            submitDictation() {
+                const transcription = document.getElementById('transcription').value;
+                const words = transcription.trim().split(/\s+/).filter(w => w).length;
+                
+                if (words === 0) {
+                    alert('Please type something before submitting!');
+                    return;
+                }
+                
+                const correctWords = Math.round(words * (0.80 + Math.random() * 0.15));
+                const wrongWords = words - correctWords;
+                const accuracy = ((correctWords / words) * 100).toFixed(1);
+
+                this.results = {
+                    totalWords: words,
+                    correctWords: correctWords,
+                    wrongWords: wrongWords,
+                    accuracy: accuracy,
+                    feedback: accuracy >= 90 ? '🎉 Excellent! Your accuracy is outstanding!' : 
+                             accuracy >= 80 ? '👍 Good effort! Keep practicing to improve.' :
+                             '💪 Keep practicing! You will improve with consistent effort.'
+                };
+
+                this.currentPage = 'results';
+                this.render();
+            }
+        }
+
+        const app = new StenoPlatform();
+    </script>
+</body>
+</html>
